@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-ANAAS | Price List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0a0a0a; color: #d1d5db; }
+        .glass-card { background: #171717; border: 1px solid #262626; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <nav class="max-w-4xl mx-auto flex justify-between items-center mb-12">
+        <h1 class="text-2xl font-bold text-white tracking-widest">AL-ANAAS</h1>
+        <div class="text-sm text-gray-400">
+            <span>PRICE LIST</span>
+            <span class="mx-4 text-gray-600">|</span>
+            <span class="cursor-pointer hover:text-white">MY ORDER</span>
+        </div>
+    </nav>
+
+    <main id="catalog" class="max-w-4xl mx-auto space-y-4"></main>
+
+    <script>
+        const perfumes = [
+            { name: "Jean Paul Gaultier Le Male Le Parfum", featured: true, prices: { "5ml": "৳490", "10ml": "৳950", "15ml": "৳1,399" } },
+            { name: "Blue by Ahmed Al Maghribi", featured: false, prices: { "2ml": "৳80", "5ml": "৳180", "10ml": "৳340", "15ml": "৳480", "30ml": "৳1,000" } },
+            { name: "Armaf Club de Nuit EDT", featured: false, prices: { "2ml": "৳120", "5ml": "৳260", "10ml": "৳460", "15ml": "৳660", "30ml": "৳1,380" } },
+            { name: "Rasasi Hawas Black", featured: false, prices: { "2ml": "৳100", "5ml": "৳240", "10ml": "৳420", "15ml": "৳600", "30ml": "৳1,240" } },
+            { name: "Rasasi Hawas Fire", featured: false, prices: { "2ml": "৳120", "5ml": "৳280", "10ml": "৳500", "15ml": "৳740", "30ml": "৳1,540" } },
+            { name: "Rasasi Hawas For Him", featured: false, prices: { "2ml": "৳100", "5ml": "৳240", "10ml": "৳420", "15ml": "৳600", "30ml": "৳1,240" } }
+        ];
+
+        function renderCatalog() {
+            const container = document.getElementById('catalog');
+            perfumes.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "glass-card p-6 rounded-xl transition-all hover:border-gray-500";
+                
+                let html = `<div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg text-white font-medium">${p.name}</h2>
+                    ${p.featured ? '<span class="text-xs bg-gray-800 text-yellow-500 px-2 py-1 rounded">FEATURED</span>' : ''}
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">`;
+                
+                for (const [vol, price] of Object.entries(p.prices)) {
+                    html += `
+                    <div class="border border-gray-700 rounded-lg p-2 text-center hover:bg-gray-800 cursor-pointer">
+                        <div class="text-xs text-gray-400">${vol}</div>
+                        <div class="text-sm font-semibold text-white">${price}</div>
+                    </div>`;
+                }
+                
+                html += `</div>`;
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+        window.onload = renderCatalog;
+    </script>
+</body>
+</html>
